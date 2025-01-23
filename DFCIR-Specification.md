@@ -1,1 +1,0 @@
-This is the DFCIR language specification document.
