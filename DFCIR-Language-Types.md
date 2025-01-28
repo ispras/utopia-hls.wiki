@@ -15,7 +15,7 @@ but not every generic stream can be safely reinterpreted as a different driver.
 * _"mlir::Type" : $streamType_ - the type of data which passes through the stream.
 
 **Interfaces:**
-* __DFType__
+* _DFType_
 
 **Assembly form:**
 `!dfcir.stream< $streamType >`
@@ -32,7 +32,7 @@ Scalars are drivers with a single element, whose value is constant, but it is no
 * _"mlir::Type" : $scalarType_ - the type of value which is assigned to a scalar value.
 
 **Interfaces:**
-* __DFType__
+* _DFType_
 
 **Assembly form:**
 `!dfcir.scalar< $scalarType >`
@@ -46,10 +46,10 @@ Scalars are drivers with a single element, whose value is constant, but it is no
 Constants are drivers with a single element, whose value is constant and is a numeric literal. A constant can be safely reinterpreted as a scalar value or as a generic stream, but not vice versa.
 
 **Parameters:**
-* _"mlir::Type" : $constType - the type of value which is assigned to the constant.
+* _"mlir::Type" : $constType_ - the type of value which is assigned to the constant.
 
 **Interfaces:**
-* __DFType__
+* _DFType_
 
 **Assembly form:**
 `!dfcir.const< $constType >`
