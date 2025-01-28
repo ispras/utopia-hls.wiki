@@ -67,12 +67,12 @@ Data types specify the exact nature of the streamed data: its range of values an
 
 #### Fixed Point Value (`dfcir.fixed`)
 
-Artbitrary width and precision fixed point value. The type specifies whether its corresponding values are signed (for signed values two's complement form is used) and the exact amounts of bits for integer and fraction parts respectively. If the type is signed, then one of the integer part bits is reserved for the sign. If the fraction part bits are absent, the type specifies only integer values.
+Artbitrary width and precision fixed point value. The type specifies whether its corresponding values are signed (for signed values two's complement form is used) and the exact amounts of bits for integer and fraction parts respectively. If the type is signed, then an additional sign bit is added to the type's total bitwidth. Total type bitwidth takes into account the presence of the sign bit, amount of bits for the integer part and the amount of bits for the fraction part. If the fraction part bits are absent, the type specifies only integer values.
 
 **Parameters:**
 * _"bool" : $sign_ - a boolean value which describes whether the values of the type are signed or not.
 * _"unsigned" : $integerBits_ - the amount of bits for the integer part.
-* _"unsigned" : $fractionBits_ - the amount of bits for the fraction part
+* _"unsigned" : $fractionBits_ - the amount of bits for the fraction part.
 
 **Interfaces:**
 * SVSynthesizable
@@ -82,12 +82,25 @@ Artbitrary width and precision fixed point value. The type specifies whether its
 
 **Examples:**
 * `!dfcir.fixed<false, 32, 0>` - an unsigned 32-bit constant value.
-* `!dfcir.fixed<true, 16, 16>` - a signed 32-bit value where 16 bits are reserved for fraction.
+* `!dfcir.fixed<true, 16, 16>` - a signed 33-bit value where 16 bits are reserved for fraction.
 
 #### Floating Point Value (`dfcir.float`)
 
-Arbitrary width and precision floating point value, based on IEEE-754 format. The type specifies the exact amounts of bits for 
+Arbitrary width and precision floating point value, based on IEEE-754 format. The type specifies the exact amounts of bits for the exponent and fraction parts respectively. All floating point types are signed. Total type bitwidth takes into account the amount of bits for the exponent part and the amount of bits for the fraction part.
 
+**Parameters:**
+* _"unsigned" : $exponentBits_ - the amount of bits for the exponent part.
+* _"unsigned" : $fractionBits_ - the amount of bits for the fraction part.
+
+**Interfaces:**
+* SVSynthesizable
+
+**Assembly form:**
+`!dfcir.float< $exponentBits, $fractionBits >`
+
+**Examples:**
+* `!dfcir.float<8, 23>` - IEEE-754 32-bit floating point value.
+* `!dfcir.fixed<11, 52>` - IEEE-754 64-bit floating point value.
 
 #### Raw Bit Vectors (`dfcir.rawbits`)
 
