@@ -67,7 +67,7 @@ Data types specify the exact nature of the streamed data: its range of values an
 
 #### Fixed Point Value (`dfcir.fixed`)
 
-Artbitrary width and precision fixed point value. The type specifies whether its corresponding values are signed (for signed values two's complement form is used), what are the integer and fraction value ranges. If the type is signed, then one of the integer-part bits is reserved for the sign. If the fraction-part bits are absent, the type specifies only integer values.
+Artbitrary width and precision fixed point value. The type specifies whether its corresponding values are signed (for signed values two's complement form is used) and the exact amounts of bits for integer and fraction parts respectively. If the type is signed, then one of the integer part bits is reserved for the sign. If the fraction part bits are absent, the type specifies only integer values.
 
 **Parameters:**
 * _"bool" : $sign_ - a boolean value which describes whether the values of the type are signed or not.
@@ -82,8 +82,7 @@ Artbitrary width and precision fixed point value. The type specifies whether its
 
 **Examples:**
 * `!dfcir.fixed<false, 32, 0>` - an unsigned 32-bit constant value.
-* `!dfcir.fixed<true, 16, 16>` - a signed 16 bits/
-* `!dfcir.const<!dfcir.float<8, 24>>` - an IEEE-754 32-bit floating point constant value.
+* `!dfcir.fixed<true, 16, 16>` - a signed 32-bit value where 16 bits are reserved for fraction.
 
 #### Floating Point Value (`dfcir.float`)
 
