@@ -71,8 +71,8 @@ Artbitrary width and precision fixed point value. The type specifies whether its
 
 **Parameters:**
 * _"bool" : $sign_ - a boolean value which describes whether the values of the type are signed or not.
-* _"unsigned"_ : $integerBits_ - the amount of bits for the integer part.
-* _"unsigned"_ : $fractionBits - the amount of bits for the fraction part
+* _"unsigned" : $integerBits_ - the amount of bits for the integer part.
+* _"unsigned" : $fractionBits_ - the amount of bits for the fraction part
 
 **Interfaces:**
 * SVSynthesizable
@@ -85,6 +85,9 @@ Artbitrary width and precision fixed point value. The type specifies whether its
 * `!dfcir.fixed<true, 16, 16>` - a signed 32-bit value where 16 bits are reserved for fraction.
 
 #### Floating Point Value (`dfcir.float`)
+
+Arbitrary width and precision floating point value, based on IEEE-754 format. The type specifies the exact amounts of bits for 
+
 
 #### Raw Bit Vectors (`dfcir.rawbits`)
 
