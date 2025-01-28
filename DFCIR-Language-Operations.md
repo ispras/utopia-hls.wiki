@@ -5,6 +5,33 @@
 
 ### Kernel declaration (`dfcir.kernel`)
 
+Declares a DFCIR kernel with the provided name and body. Only top-level `ModuleOp` can use this operation.
+
+**Arguments:**
+* _StrAttr : $name (attribute)_ - quoted symbolic name for the kernel.
+
+**Traits:**
+* _NoRegionArguments_
+* _NoTerminator_
+* _SingleBlock_
+
+**Assembly form:**
+
+```
+dfcir.kernel $name {
+ ...
+}
+```
+
+**Examples:**
+* kernel which takes unsigned 32-bit values and passes them to the output.
+```
+dfcir.kernel "Passthrough" {
+  %input = dfcir.input<!dfcir.fixed<false, 32, 0>>("input")
+  %output = dfcir.output<!dfcir.fixed<false, 32, 0>>("output") <= %input: !dfcir.stream<!dfcir.fixed<false, 32, 0>>
+}
+```
+
 ### Scalar input declaration (`dfcir.scalarInput`)
 
 ### Input declaration (`dfcir.input`)
