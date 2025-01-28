@@ -18,11 +18,11 @@ but not every generic stream can be safely reinterpreted as a different driver.
 * __DFType__
 
 **Assembly form:**
-`!dfcir.stream<$streamType>`
+`!dfcir.stream< $streamType >`
 
 **Examples:**
-* `!dfcir.stream<!dfcir.fixed<false, 32, 0>>`
-* `!dfcir.stream<!dfcir.float<8, 24>>`
+* `!dfcir.stream<!dfcir.fixed<false, 32, 0>>` - a stream of unsigned 32-bit integers.
+* `!dfcir.stream<!dfcir.float<8, 24>>` - a stream of IEEE-754 32-bit floating point values.
 
 ### Scalar (`dfcir.scalar`)
 
@@ -35,13 +35,28 @@ Scalars are drivers with a single element, whose value is constant, but it is no
 * __DFType__
 
 **Assembly form:**
-`!dfcir.scalar<$scalarType>`
+`!dfcir.scalar< $scalarType >`
 
 **Examples:**
-* `!dfcir.scalar<!dfcir.fixed<false, 32, 0>>`
-* `!dfcir.scalar<!dfcir.float<8, 24>>`
+* `!dfcir.scalar<!dfcir.fixed<false, 32, 0>>` - an unsigned 32-bit scalar value.
+* `!dfcir.scalar<!dfcir.float<8, 24>>` - an IEEE-754 32-bit floating point scalar value.
 
 ### Constant (`dfcir.const`)
+
+Constants are drivers with a single element, whose value is constant and is a numeric literal. A constant can be safely reinterpreted as a scalar value or as a generic stream, but not vice versa.
+
+**Parameters:**
+* _"mlir::Type" : $constType - the type of value which is assigned to the constant.
+
+**Interfaces:**
+* __DFType__
+
+**Assembly form:**
+`!dfcir.const< $constType >`
+
+**Examples:**
+* `!dfcir.const<!dfcir.fixed<false, 32, 0>>` - an unsigned 32-bit constant value.
+* `!dfcir.const<!dfcir.float<8, 24>>` - an IEEE-754 32-bit floating point constant value.
 
 ***
 ## Data Types
