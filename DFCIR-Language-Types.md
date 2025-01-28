@@ -65,7 +65,25 @@ Data types specify the exact nature of the streamed data: its range of values an
 
 ### Basic Data Types
 
-#### Fixed Point Integer (`dfcir.fixed`)
+#### Fixed Point Value (`dfcir.fixed`)
+
+Artbitrary width and precision fixed point value. The type specifies whether its corresponding values are signed (for signed values two's complement form is used), what are the integer and fraction value ranges. If the type is signed, then one of the integer-part bits is reserved for the sign. If the fraction-part bits are absent, the type specifies only integer values.
+
+**Parameters:**
+* _"bool" : $sign_ - a boolean value which describes whether the values of the type are signed or not.
+* _"unsigned"_ : $integerBits_ - the amount of bits for the integer part.
+* _"unsigned"_ : $fractionBits - the amount of bits for the fraction part
+
+**Interfaces:**
+* SVSynthesizable
+
+**Assembly form:**
+`!dfcir.fixed< $sign, $integerBits, $fractionBits >`
+
+**Examples:**
+* `!dfcir.fixed<false, 32, 0>` - an unsigned 32-bit constant value.
+* `!dfcir.fixed<true, 16, 16>` - a signed 16 bits/
+* `!dfcir.const<!dfcir.float<8, 24>>` - an IEEE-754 32-bit floating point constant value.
 
 #### Floating Point Value (`dfcir.float`)
 
