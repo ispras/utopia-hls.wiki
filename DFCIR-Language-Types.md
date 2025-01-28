@@ -8,6 +8,9 @@ Driver types specify the "source" from which the data "comes from": whether it i
 ### Stream (`dfcir.stream`)
 
 Streams are generic drivers of potentially infinite data values of the provided data type.
+Every other driver type (e.g. `!dfcir.scalar`) can be safely reinterpreted as a generic stream,
+but not every generic stream can be safely reinterpreted as a different driver.
+
 
 **Parameters:**
 * _"mlir::Type" : $streamType_ - the type of data which passes through the stream.
