@@ -3,9 +3,24 @@
 ***
 ## Driver Types
 
-Driver types specify the "source" from which the data "comes from": whether it is a generic stream of potentially infinite data (`dfcir.stream`), run-time CPU-specified constant (`dfcir.scalar`) or a numeric literal (`dfcir.const`).
+Driver types specify the "source" from which the data "comes from": whether it is a generic stream of potentially infinite data values (`dfcir.stream`), run-time CPU-specified constant (`dfcir.scalar`) or a numeric literal (`dfcir.const`).
 
 ### Stream (`dfcir.stream`)
+
+Streams are generic drivers of potentially infinite data values of the provided data type.
+
+**Parameters:**
+* _"mlir::Type" : $streamType_ - the type of data which passes through the stream.
+
+**Interfaces:**
+* __DFType__
+
+**Assembly form:**
+`!dfcir.stream<$streamType>`
+
+**Examples:**
+* `!dfcir.stream<!dfcir.fixed<false, 32, 0>>`
+* `!dfcir.float<!dfcir.float<8, 24>>`
 
 ### Scalar (`dfcir.scalar`)
 
