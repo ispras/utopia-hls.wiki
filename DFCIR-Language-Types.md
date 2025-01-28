@@ -104,6 +104,20 @@ Arbitrary width and precision floating point value, based on IEEE-754 format. Th
 
 #### Raw Bit Vectors (`dfcir.rawbits`)
 
+Arbitrary width untyped bit vector. The type specifies the exact amount of bits for the vector. Any other data type can be safely reinterpreted as an untyped bit vector. Most arithmetic operations are not allowed on untyped bit vectors, requiring an explicit cast to the concrete type instead.
+
+**Parameters:**
+* _"unsigned" : $bit_ - the amount of bits for the bit vector.
+
+**Interfaces:**
+* SVSynthesizable
+
+**Assembly form:**
+`!dfcir.rawbits< $bits >`
+
+**Examples:**
+* `!dfcir.rawbits<32>` - 32-bit untyped bit vector.
+
 ### Complex Data Types
 
 #### Complex Value (`dfcir.complex`)
