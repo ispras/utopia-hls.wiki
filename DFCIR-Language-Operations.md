@@ -10,6 +10,9 @@ Declares a DFCIR kernel with the provided name and body. Only top-level `ModuleO
 **Arguments:**
 * _StrAttr : $name (attribute)_ - quoted symbolic name for the kernel.
 
+**Results:**
+None
+
 **Traits:**
 * _NoRegionArguments_
 * _NoTerminator_
@@ -33,6 +36,32 @@ dfcir.kernel "Passthrough" {
 ```
 
 ### Scalar input declaration (`dfcir.scalarInput`)
+
+Declares a named scalar value input. Only `dfcir.kernel` can use this operation.
+
+**Arguments:**
+* _StrAttr : $name (attribute)_ - quoted symbolic name for the scalar value input.
+* _"mlir::Type" : $resInnerType (implicit attribute)_ - the type of data passed through the scalar value.
+
+**Results:**
+* _Scalar< $resInnerType > : $res_ - resulting scalar value input.
+
+**Interfaces:**
+* _NamedOpVal_
+* _InputOpInterface_
+* _ConstantInputInterface_
+
+**Assembly form:**
+
+```
+dfcir.scalarInput< $resInnterType > ($name)
+```
+
+**Examples:**
+* scalar value input named "size" which takes an unsigned 32-bit value.
+```
+dfcir.scalarInput<!dfcir.fixed<false, 32, 0>>("size")
+```
 
 ### Input declaration (`dfcir.input`)
 
