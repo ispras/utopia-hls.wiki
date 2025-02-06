@@ -1,7 +1,7 @@
 # DFCIR Language Operations
 
 ***
-Operation arguments are denoted with symbolic names with a preceding `$`. Notation `$arg*` means a short form of `$arg-name : $arg-type`. Brackets `[]` mean optional arguments. Brackets `[]*` mean repetition of 0 or more times.
+Operation arguments are denoted with symbolic names with a preceding `$`. Notation `$arg*` means a short form of `$arg-name : $arg-type`. Brackets `[]` mean optional arguments. Brackets `[]*` mean repetition of 0 or more times. Notation `width($arg)` refers to the bitwidth of the argument `$arg`.
 
 ## Declarations
 
@@ -114,8 +114,8 @@ Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and 
 
 **Arguments:**
 * _Stream/Scalar/Const : $input (operand)_ - the value to extract bits from.
-* _IntegerAttr_ : $left (attribute)_ - the left bitrange boundary.
-* _IntegerAttr_ : $right (attribute)_ - the right bitrange boundary.
+* _IntegerAttr : $left (attribute)_ - the left bitrange boundary.
+* _IntegerAttr : $right (attribute)_ - the right bitrange boundary.
 
 **Results:**
 * $resType : $res_ - resulting stream input.
@@ -126,7 +126,19 @@ Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and 
 dfcir.bits ( $input*, $left, $right ) : $resType
 ```
 
-**Driver compatibility:**
+**Driver type compatibility:**
+
+| $input driver   | $res driver                   |
+| --------------- | -----------------------       |
+| `const`         | `stream` / `scalar` / `const` |
+| `scalar`        | `scalar` / `const`            |
+| `stream`        | `stream`                      |
+
+**Data type compatibility:**
+
+| $input type | $res type                                                                |
+| ----------------------------- | ------------------------------------------------------ |
+| `fixed` / `float` / `rawbits` | `rawbits<max($left, $right) - min($left, $right) + 1>` |
 
 **Examples:**
 * input stream named "x" which takes an unsigned 32-bit value.
