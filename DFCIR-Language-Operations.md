@@ -128,15 +128,15 @@ dfcir.bits ( $input*, $left, $right ) : $resType
 
 **Driver type compatibility:**
 
-| $input driver   | $res driver                   |
-| --------------- | -----------------------       |
+| `$input` driver | `$res` driver                 |
+| --------------- | ----------------------------- |
 | `const`         | `stream` / `scalar` / `const` |
 | `scalar`        | `scalar` / `const`            |
 | `stream`        | `stream`                      |
 
 **Data type compatibility:**
 
-| $input type | $res type                                                                |
+| `$input` type                 | `$res` type                                            |
 | ----------------------------- | ------------------------------------------------------ |
 | `fixed` / `float` / `rawbits` | `rawbits<max($left, $right) - min($left, $right) + 1>` |
 
