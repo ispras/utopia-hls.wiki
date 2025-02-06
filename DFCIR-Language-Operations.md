@@ -1,7 +1,7 @@
 # DFCIR Language Operations
 
 ***
-
+Operation arguments are denoted with symbolic names with a preceding `$`. Notation `$arg*` means a short form of `$arg-name : $arg-type`. Brackets `[]` mean optional arguments. Brackets `[]*` mean repetition of 0 or more times.
 
 ## Declarations
 
@@ -84,13 +84,17 @@ Declares a named stream input. May optionally have a strobing stream. Only `dfci
 **Assembly form:**
 
 ```
-dfcir.input< $resInnerType > ($name [, $stream: $strea)
+dfcir.input< $resInnerType > ($name [, $stream*] )
 ```
 
 **Examples:**
-* scalar value input named "size" which takes an unsigned 32-bit value.
+* input stream named "x" which takes an unsigned 32-bit value.
 ```
-dfcir.scalarInput<!dfcir.fixed<false, 32, 0>>("size")
+dfcir.input<!dfcir.fixed<false, 32, 0>>("x")
+```
+* input stream named "strobed" which takes an unsigned 32-bit value with strobbing on stream "%x".
+```
+dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixed<false, 1, 0>>)
 ```
 
 ### Scalar output declaration (`dfcir.output`)
