@@ -110,7 +110,7 @@ dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixe
 
 ### Bit extraction (`dfcir.bits`)
 
-Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and should not exceed original value's bitwidth. The bits are extracted from the range `[max($left, $right); min($left, $right)]`.
+Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and should not exceed original value's bitwidth. The bits are extracted from the range `[max($left, $right); min($left, $right)]`. The result's width must be equal to `max($left, $right) - min($left, $right) + 1`.
 
 **Arguments:**
 * _Stream/Scalar/Const : $input (operand)_ - the value to extract bits from.
