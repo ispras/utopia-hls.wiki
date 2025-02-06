@@ -118,7 +118,7 @@ Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and 
 * _IntegerAttr : $right (attribute)_ - the right bitrange boundary.
 
 **Results:**
-* $resType : $res_ - resulting stream input.
+* _$resType : $res_ - resulting stream input.
 
 **Assembly form:**
 
@@ -141,13 +141,9 @@ dfcir.bits ( $input*, $left, $right ) : $resType
 | `fixed` / `float` / `rawbits` | `rawbits<max($left, $right) - min($left, $right) + 1>` |
 
 **Examples:**
-* input stream named "x" which takes an unsigned 32-bit value.
+* extract 16 bits in range `[15:0]` from a 32-bit unsigned integer scalar value `%x` and treat the result as a stream of 16-bit bitvectors.
 ```
-dfcir.input<!dfcir.fixed<false, 32, 0>>("x")
-```
-* input stream named "strobed" which takes an unsigned 32-bit value with strobbing on stream "%x".
-```
-dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixed<false, 1, 0>>)
+dfcir.bits(%x: !dfcir.scalar<!dfcir.fixed<false, 32, 0>>, 15, 0) : !dfcir.stream<!dfcir.rawbits<16>>
 ```
 
 ### Bit concatenation (`dfcir.cat`)
