@@ -1,6 +1,8 @@
 # DFCIR Language Operations
 
 ***
+
+
 ## Declarations
 
 ### Kernel declaration (`dfcir.kernel`)
@@ -54,7 +56,7 @@ Declares a named scalar value input. Only `dfcir.kernel` can use this operation.
 **Assembly form:**
 
 ```
-dfcir.scalarInput< $resInnterType > ($name)
+dfcir.scalarInput< $resInnerType > ($name)
 ```
 
 **Examples:**
@@ -64,6 +66,32 @@ dfcir.scalarInput<!dfcir.fixed<false, 32, 0>>("size")
 ```
 
 ### Input declaration (`dfcir.input`)
+
+Declares a named stream input. May optionally have a strobing stream. Only `dfcir.kernel` can use this operation.
+
+**Arguments:**
+* _StrAttr : $name (attribute)_ - quoted symbolic name for the stream input.
+* _Stream : $ctrl (optional operand)_ - strobing stream; accepts the current input if current value in $ctrl is not an empty bit vector, otherwise the current input is discarded.
+* _"mlir::Type" : $resInnerType (implicit attribute)_ - the type of data passed through the stream.
+
+**Results:**
+* _Stream< $resInnerType > : $res_ - resulting stream input.
+
+**Interfaces:**
+* _NamedOpVal_
+* _InputOpInterface_
+
+**Assembly form:**
+
+```
+dfcir.input< $resInnerType > ($name [, $stream: $strea)
+```
+
+**Examples:**
+* scalar value input named "size" which takes an unsigned 32-bit value.
+```
+dfcir.scalarInput<!dfcir.fixed<false, 32, 0>>("size")
+```
 
 ### Scalar output declaration (`dfcir.output`)
 
