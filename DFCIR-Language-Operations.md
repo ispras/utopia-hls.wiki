@@ -65,7 +65,7 @@ dfcir.scalarInput< $resInnerType > ($name)
 dfcir.scalarInput<!dfcir.fixed<false, 32, 0>>("size")
 ```
 
-### Input declaration (`dfcir.input`)
+### Input stream declaration (`dfcir.input`)
 
 Declares a named stream input. May optionally have a strobing stream. Only `dfcir.kernel` can use this operation.
 
@@ -97,7 +97,9 @@ dfcir.input<!dfcir.fixed<false, 32, 0>>("x")
 dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixed<false, 1, 0>>)
 ```
 
-### Scalar output declaration (`dfcir.output`)
+### Scalar output declaration (`dfcir.scalarOutput`)
+
+### Output stream declaration (`dfcir.output`)
 
 ### Constant declaration (`dfcir.constant`)
 
