@@ -110,6 +110,34 @@ dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixe
 
 ### Bit extraction (`dfcir.bits`)
 
+Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and should not exceed original value's bitwidth. The bits are extracted from the range `[max($left, $right); min($left, $right)]`.
+
+**Arguments:**
+* _Stream/Scalar/Const : $input (operand)_ - the value to extract bits from.
+* _IntegerAttr_ : $left (attribute)_ - the left bitrange boundary.
+* _IntegerAttr_ : $right (attribute)_ - the right bitrange boundary.
+
+**Results:**
+* $resType : $res_ - resulting stream input.
+
+**Assembly form:**
+
+```
+dfcir.bits ( $input*, $left, $right ) : $resType
+```
+
+**Driver compatibility:**
+
+**Examples:**
+* input stream named "x" which takes an unsigned 32-bit value.
+```
+dfcir.input<!dfcir.fixed<false, 32, 0>>("x")
+```
+* input stream named "strobed" which takes an unsigned 32-bit value with strobbing on stream "%x".
+```
+dfcir.input<!dfcir.fixed<false, 32, 0>>("strobed", %x: !dfcir.stream<!dfcir.fixed<false, 1, 0>>)
+```
+
 ### Bit concatenation (`dfcir.cat`)
 
 ### Data/driver reinterpretation (`dfcir.cast`)
