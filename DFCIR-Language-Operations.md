@@ -56,7 +56,7 @@ Declares a named scalar value input. Only `dfcir.kernel` can use this operation.
 **Assembly form:**
 
 ```
-dfcir.scalarInput< $resInnerType > ($name)
+dfcir.scalarInput< $resInnerType > ( $name )
 ```
 
 **Examples:**
@@ -84,7 +84,7 @@ Declares a named stream input. May optionally have a strobing stream. Only `dfci
 **Assembly form:**
 
 ```
-dfcir.input< $resInnerType > ($name [, $stream*] )
+dfcir.input< $resInnerType > ( $name [, $stream*] )
 ```
 
 **Examples:**
