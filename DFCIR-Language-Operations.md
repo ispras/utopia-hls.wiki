@@ -238,3 +238,31 @@ dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir
 ## Timing
 
 ### Latency (`dfcir.latency`)
+
+Defines a FIFO with specified number of pipeline stages.
+
+**Arguments:**
+* _Stream / Scalar / Const : $input (operand)_ - the input to set latency for.
+* _IntegerAttr : $latency (attribute)_ - the number of pipeline stages.
+
+**Results:**
+* _$resType : $res_ - the same input value (with the same type) "delayed" for the specified amount of pipeline stages.
+
+**Interfaces:**
+* _Scheduled_
+
+**Traits:**
+// Add `SameOperandResultType`
+
+
+**Assembly form:**
+
+```
+dfcir.latency [$latency] ( $input* ) : $resType
+```
+
+**Examples:**
+* set a FIFO of 5 pipeline stages for the stream named `%x` of 32-bit unsigned integer values.
+```
+dfcir.latency[5] (%x: !dfcir.stream<!dfcir.fixed<false, 32, 0>>) : !dfcir.stream<!dfcir.fixed<false, 32, 0>>
+```
