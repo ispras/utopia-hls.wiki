@@ -165,7 +165,7 @@ dfcir.cat ( $first*, $second* ) : $resType
 
 **Driver type compatibility:**
 
-| `$first` driver               | `second` driver               | `$res` driver                 |
+| `$first` driver               | `$second` driver              | `$res` driver                 |
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | `const`                       | `const`                       | `stream` / `scalar` / `const` |
 | `scalar`                      | `scalar` / `const`\           | `stream` / `scalar`           |
@@ -175,14 +175,14 @@ dfcir.cat ( $first*, $second* ) : $resType
 
 **Data type compatibility:**
 
-| `$input` type                 | `$res` type                                            |
-| ----------------------------- | ------------------------------------------------------ |
-| `fixed` / `float` / `rawbits` | `rawbits<max($left, $right) - min($left, $right) + 1>` |
+| `$first` type                 | `$second` type                | `$res` type                                 |
+| ----------------------------- | ----------------------------- | ------------------------------------------- |
+| `fixed` / `float` / `rawbits` | `fixed` / `float` / `rawbits` | `rawbits< width($first) + width($second) >` |
 
 **Examples:**
-* extract 16 bits in range `[15:0]` from a 32-bit unsigned integer scalar value `%x` and treat the result as a stream of 16-bit bitvectors.
+* concatenate 16-bit unsigned integer constant value `%x` and 16-bit unsigned integer scalar value `%y` to produce a stream of 32-bit bitvectors.
 ```
-dfcir.bits(%x: !dfcir.scalar<!dfcir.fixed<false, 32, 0>>, 15, 0) : !dfcir.stream<!dfcir.rawbits<16>>
+dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.rawbits<32>>
 ```
 
 ### Data/driver reinterpretation (`dfcir.cast`)
