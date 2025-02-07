@@ -118,7 +118,7 @@ Extracts a range of bits. The bitrange boundaries are inclusive, zero-based and 
 * _IntegerAttr : $right (attribute)_ - the right bitrange boundary.
 
 **Results:**
-* _$resType : $res_ - resulting stream input.
+* _$resType : $res_ - bit extraction result.
 
 **Assembly form:**
 
@@ -147,6 +147,43 @@ dfcir.bits(%x: !dfcir.scalar<!dfcir.fixed<false, 32, 0>>, 15, 0) : !dfcir.stream
 ```
 
 ### Bit concatenation (`dfcir.cat`)
+
+Concatenates bit representations of two values. The result's width must be equal to `width($first) + width($second)`.
+
+**Arguments:**
+* _Stream/Scalar/Const : $first (operand)_ - first value to be concatenated.
+* _Stream/Scalar/Const : $second (operand)_ - second value to be concatenated.
+
+**Results:**
+* _$resType : $res_ - bit concatenation result.
+
+**Assembly form:**
+
+```
+dfcir.cat ( $first*, $second* ) : $resType
+```
+
+**Driver type compatibility:**
+
+| `$first` driver               | `second` driver               | `$res` driver                 |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| `const`                       | `const`                       | `stream` / `scalar` / `const` |
+| `scalar`                      | `scalar` / `const`\           | `stream` / `scalar`           |
+| `scalar` / `const`            | `scalar`                      | `stream` / `scalar`           |                
+| `stream`                      | `stream` / `scalar` / `const` | `stream`                      |
+| `stream` / `scalar` / `const` | `stream`                      | `stream`                      |
+
+**Data type compatibility:**
+
+| `$input` type                 | `$res` type                                            |
+| ----------------------------- | ------------------------------------------------------ |
+| `fixed` / `float` / `rawbits` | `rawbits<max($left, $right) - min($left, $right) + 1>` |
+
+**Examples:**
+* extract 16 bits in range `[15:0]` from a 32-bit unsigned integer scalar value `%x` and treat the result as a stream of 16-bit bitvectors.
+```
+dfcir.bits(%x: !dfcir.scalar<!dfcir.fixed<false, 32, 0>>, 15, 0) : !dfcir.stream<!dfcir.rawbits<16>>
+```
 
 ### Data/driver reinterpretation (`dfcir.cast`)
 
