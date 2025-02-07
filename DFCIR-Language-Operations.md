@@ -168,7 +168,7 @@ dfcir.cat ( $first*, $second* ) : $resType
 | `$first` driver               | `$second` driver              | `$res` driver                 |
 | ----------------------------- | ----------------------------- | ----------------------------- |
 | `const`                       | `const`                       | `stream` / `scalar` / `const` |
-| `scalar`                      | `scalar` / `const`\           | `stream` / `scalar`           |
+| `scalar`                      | `scalar` / `const`            | `stream` / `scalar`           |
 | `scalar` / `const`            | `scalar`                      | `stream` / `scalar`           |                
 | `stream`                      | `stream` / `scalar` / `const` | `stream`                      |
 | `stream` / `scalar` / `const` | `stream`                      | `stream`                      |
