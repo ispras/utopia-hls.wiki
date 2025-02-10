@@ -1,7 +1,7 @@
 # DFCIR Language Operations
 
 ***
-Operation arguments are denoted with symbolic names with a preceding `$`. Notation `$arg*` means a short form of `$arg-name : $arg-type`. Brackets `[]` mean optional arguments. Brackets `[]*` mean repetition of 0 or more times. Notation `width($arg)` refers to the bitwidth of the argument `$arg`.
+Operation arguments are denoted with symbolic names with a preceding `$`. Notation `$arg*` means a short form of `$arg-name : $arg-type`. Brackets <b>[[]]</b> (in bold) mean optional arguments. Brackets <b>[[]]*</b> (in bold) mean repetition of 0 or more times. Notation `width($arg)` refers to the bitwidth of the argument `$arg`.
 
 ## Declarations
 
@@ -83,9 +83,9 @@ Declares a named stream input. May optionally have a strobing stream. Only `dfci
 
 **Assembly form:**
 
-```
-dfcir.input< $resInnerType > ( $name [, $stream*] )
-```
+<pre>
+dfcir.input< $resInnerType > ( $name <b>[[</b> , $stream* <b>]]</b> )
+</pre>
 
 **Examples:**
 * input stream named "x" which takes an unsigned 32-bit value.
@@ -187,6 +187,47 @@ dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir
 
 ### Data/driver reinterpretation (`dfcir.cast`)
 
+Allows driver and data type casting. Only valid driver and data type casting is allowed (check tables `Driver type compatibility` and `Data type compatibility`. Casting may have a specified latency (`-1` if not specified or if symbol `?` is specified).
+
+**Arguments:**
+* _Stream/Scalar/Const : $first (operand)_ - first value to be concatenated.
+* _IntegerAttr : $latency (optional attribute; -1 if not specified or if symbol `?` is specified)_ - cast's latency (in pipeline stages).
+
+**Results:**
+* _$resType : $res_ - casting result.
+
+**Interfaces:**
+* _Scheduled_
+* _UnaryOpInterface_
+
+**Assembly form:**
+
+<pre>
+dfcir.cast <b>[[</b> [$latency] <b>]]</b> ( $first* ) : $resType
+</pre>
+
+**Driver type compatibility:**
+
+| `$first` driver | `$res` driver                 |
+| --------------- | ----------------------------- |
+| `const`         | `stream` / `scalar` / `const` |
+| `scalar`        | `scalar` / `const`            |
+| `stream`        | `stream`                      |
+
+**Data type compatibility:**
+
+| `$first` type                 | `$res` type                                                                                                |
+| ----------------------------- | ------------------------------------------------------                                                     |
+| `fixed` / `float` / `rawbits` | `rawbits`; the values are interpreted as raw bit vectors, which are expanded/shrunk (from the MSB) to fit the result type width |
+| `rawbits`                     | `fixed` / `float` / `rawbits`; the values are expanded/shrunk (from the MSB) to fit the result type width and are interpreted as values of the specified type |
+| ... | ... |
+
+**Examples:**
+* concatenate 16-bit unsigned integer constant value `%x` and 16-bit unsigned integer scalar value `%y` to produce a stream of 32-bit bitvectors.
+```
+dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.rawbits<32>>
+```
+
 ### Addition (`dfcir.add`)
 
 ### Subtraction (`dfcir.sub`)
@@ -257,9 +298,9 @@ Defines a FIFO with specified number of pipeline stages.
 
 **Assembly form:**
 
-```
+<pre>
 dfcir.latency [$latency] ( $input* ) : $resType
-```
+</pre>
 
 **Examples:**
 * set a FIFO of 5 pipeline stages for the stream named `%x` of 32-bit unsigned integer values.
