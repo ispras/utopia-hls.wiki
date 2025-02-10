@@ -223,7 +223,7 @@ dfcir.cast <b>[[</b> [$latency] <b>]]</b> ( $first* ) : $resType
 | ... | ... |
 
 **Examples:**
-* reinterpret 16-bit unsigned integer constant value `%x` as a stream of 16-bit rawbit vectors and truncate the result to 8 bits.
+* reinterpret 16-bit unsigned integer constant value `%x` as a stream of 16-bit rawbit vectors and truncate the result to 8 bits (latency is unknown).
 ```
 dfcir.cat [?] (%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.rawbits<8>>
 ```
