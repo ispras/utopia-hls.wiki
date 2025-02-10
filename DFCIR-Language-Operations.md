@@ -223,9 +223,9 @@ dfcir.cast <b>[[</b> [$latency] <b>]]</b> ( $first* ) : $resType
 | ... | ... |
 
 **Examples:**
-* concatenate 16-bit unsigned integer constant value `%x` and 16-bit unsigned integer scalar value `%y` to produce a stream of 32-bit bitvectors.
+* reinterpret 16-bit unsigned integer constant value `%x` as a stream of 16-bit rawbit vectors and truncate the result to 8 bits.
 ```
-dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.rawbits<32>>
+dfcir.cat [?] (%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.rawbits<8>>
 ```
 
 ### Addition (`dfcir.add`)
