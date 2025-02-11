@@ -187,7 +187,7 @@ dfcir.cat(%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.scalar<!dfcir
 
 ### Data/driver reinterpretation (`dfcir.cast`)
 
-Allows driver and data type casting. Only valid driver and data type casting is allowed (check tables `Driver type compatibility` and `Data type compatibility`. Casting may have a specified latency (`-1` if not specified or if symbol `?` is specified).
+Allows driver and data type casting. Only valid driver and data type casting is allowed (check tables `Driver type compatibility` and `Data type compatibility`). Casting may have a specified latency (`-1` if not specified or if symbol `?` is specified).
 
 **Arguments:**
 * _Stream/Scalar/Const : $first (operand)_ - first value to be concatenated.
@@ -229,6 +229,49 @@ dfcir.cat [?] (%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!df
 ```
 
 ### Addition (`dfcir.add`)
+
+Performs addition on two operands. Addition may have a specified latency (`-1` if not specified or if symbol `?` is specified).
+
+**Arguments:**
+* _Stream/Scalar/Const : $first (operand)_ - first value to be used in addition.
+* _Stream/Scalar/Const : $second (operand)_ - second value to be used in addition.
+* _IntegerAttr : $latency (optional attribute; -1 if not specified or if symbol `?` is specified)_ - cast's latency (in pipeline stages).
+
+**Results:**
+* _$resType : $res_ - addition result.
+
+**Interfaces:**
+* _Scheduled_
+* _BinaryOpInterface_
+
+**Assembly form:**
+
+<pre>
+dfcir.add <b>[[</b> [$latency] <b>]]</b> ( $first* , $second* ) : $resType
+</pre>
+
+**Driver type compatibility:**
+
+| `$first` driver               | `$second` driver              | `$res` driver                 |
+| ----------------------------- | ----------------------------- | ----------------------------- |
+| `const`                       | `const`                       | `stream` / `scalar` / `const` |
+| `scalar`                      | `scalar` / `const`            | `stream` / `scalar`           |
+| `scalar` / `const`            | `scalar`                      | `stream` / `scalar`           |                
+| `stream`                      | `stream` / `scalar` / `const` | `stream`                      |
+| `stream` / `scalar` / `const` | `stream`                      | `stream`                      |
+
+**Data type compatibility:**
+
+| `$first` type                 | `$second` type                | `$res` type                                 |
+| ----------------------------- | ----------------------------- | ------------------------------------------- |
+| `fixed<sign, n, m>`           | `fixed<sign, n, m>`           | `fixed<sign, n, m`                          |
+| `float<n, m>`                 | `float<n, m>`                 | `float<n, m>`                               |
+
+**Examples:**
+* add 16-bit unsigned integer constant value `%x` to a 16-bit unsigned integer stream value `%y` to get a stream of 16-bit unsigned integer values (latency is 5).
+```
+dfcir.add [5] (%x: !dfcir.const<!dfcir.fixed<false, 16, 0>>, %y: !dfcir.stream<!dfcir.fixed<false, 16, 0>>) : !dfcir.stream<!dfcir.fixed<false, 16, 0>>
+```
 
 ### Subtraction (`dfcir.sub`)
 
